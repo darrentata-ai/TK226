@@ -1,5 +1,5 @@
 // ============================================================
-// 1207 檔期 — 一般促銷資料（12/7–12/20）
+// 1221 檔期 — 一般促銷資料（12/21–1/7）
 // 之後換檔期只要把新 PDF 內容告訴 Claude，重新產生這個檔案即可，
 // 頁面結構與樣式完全不用動。
 // 欄位說明：
@@ -12,7 +12,7 @@
 // ============================================================
 const PAGE_META = {
   title: "限時優惠",
-  eyebrow: "限時優惠 · 2026/12/07–12/20",
+  eyebrow: "限時優惠 · 2026/12/21–1/07",
   heading: "iPhone / Mac / iPad 全面現折",
   desc: "點選價格卡，即可看到完整優惠詳情與加碼好禮。實際庫存、顏色及價格均以門市公告為準。",
   meta: [],
@@ -23,16 +23,16 @@ const PRODUCTS = [
   {
     category: "iPhone",
     items: [
-      { name: "iPhone 18 Pro", spec: "256GB", price: 44900, sale: 43589, note: "現折 1,311", gifts: ["加贈市價 499 元鏡頭環"] },
-      { name: "iPhone 18 Pro", spec: "512GB", price: 51900, sale: 50344, note: "現折 1,556", gifts: ["加贈市價 499 元鏡頭環"] },
-      { name: "iPhone 18 Pro Max", spec: "256GB", price: 49900, sale: 48849, note: "現折 1,051", gifts: ["加贈市價 1,580 元 UAG保護殼"] },
-      { name: "iPhone 18 Pro Max", spec: "512GB", price: 56900, sale: 55569, note: "現折 1,331", gifts: ["加贈市價 1,580 元 UAG保護殼"] },
+      { name: "iPhone 18 Pro", spec: "256GB", price: 44900, sale: 43574, note: "現折 1,326", gifts: ["加贈市價 980 元保護殼"] },
+      { name: "iPhone 18 Pro", spec: "512GB", price: 51900, sale: 50294, note: "現折 1,606", gifts: ["加贈市價 980 元保護殼"] },
+      { name: "iPhone 18 Pro Max", spec: "256GB", price: 49900, sale: 48604, note: "現折 1,296", gifts: ["加贈市價 990 元保護貼"] },
+      { name: "iPhone 18 Pro Max", spec: "512GB", price: 56900, sale: 55359, note: "現折 1,541", gifts: ["加贈市價 990 元保護貼"] },
       { name: "iPhone Duo", spec: "256GB", price: 74900, gifts: ["消費滿萬元贈 300 元配件金"] },
       { name: "iPhone Duo", spec: "512GB", price: 81900, gifts: ["消費滿萬元贈 300 元配件金"] },
       { name: "iPhone 17e", spec: "256GB", price: 25900, sale: 24864, note: "現折 1,036" },
       { name: "iPhone 17e", spec: "512GB", price: 32900, sale: 31584, note: "現折 1,316" },
-      { name: "iPhone 17", spec: "256GB", price: 32900, sale: 31062, note: "現折 1,838", gifts: ["加贈市價 1,490 元行動電源"] },
-      { name: "iPhone 17", spec: "512GB", price: 39900, sale: 37607, note: "現折 2,293", gifts: ["加贈市價 1,490 元行動電源"] },
+      { name: "iPhone 17", spec: "256GB", price: 32900, sale: 31137, note: "現折 1,763", gifts: ["加贈市價 1,190 元保護貼"] },
+      { name: "iPhone 17", spec: "512GB", price: 39900, sale: 37647, note: "現折 2,253", gifts: ["加贈市價 1,190 元保護貼"] },
       { name: "iPhone 17 Pro", spec: "256GB", price: 39900, sale: 38304, note: "現折 1,596", gifts: ["現有庫存售完為止"] },
       { name: "iPhone 17 Pro Max", spec: "256GB", price: 44900, sale: 43104, note: "現折 1,796", gifts: ["現有庫存售完為止"] },
       { name: "iPhone 17 Pro Max", spec: "512GB", price: 51900, sale: 49824, note: "現折 2,076", gifts: ["現有庫存售完為止"] },
@@ -41,18 +41,18 @@ const PRODUCTS = [
   {
     category: "Mac",
     items: [
-      { name: "MacBook Air 13″", spec: "M5・16GB・512GB", price: 42900, sale: 41704, note: "現折 1,196", gifts: ["加贈市價 890 元支架"] },
+      { name: "MacBook Air 13″", spec: "M5・16GB・512GB", price: 42900, sale: 41564, note: "現折 1,336", gifts: ["加贈市價 1,000 元保護貼"] },
       { name: "MacBook Air 15″", spec: "M5・16GB・512GB", price: 49900, sale: 46957, note: "現折 2,943", gifts: ["加贈市價 1,190 元充電器"] },
-      { name: "MacBook Neo 13″", spec: "A18 Pro・8GB・256GB", price: 23900, sale: 22378, note: "現折 1,522", gifts: ["加贈市價 1,280 元保護貼"] },
-      { name: "MacBook Neo 13″", spec: "A18 Pro・8GB・512GB", price: 26900, sale: 25138, note: "現折 1,762", gifts: ["加贈市價 1,280 元保護貼"] },
+      { name: "MacBook Neo 13″", spec: "A18 Pro・8GB・256GB", price: 23900, sale: 22227, note: "現折 1,673" },
+      { name: "MacBook Neo 13″", spec: "A18 Pro・8GB・512GB", price: 26900, sale: 25017, note: "現折 1,883" },
       { name: "iMac 24″", spec: "M6・10CPU・10GPU・16GB・256GB", price: 49900, sale: 47904, note: "現折 1,996" },
       { name: "iMac 24″", spec: "M6・12CPU・12GPU・16GB・256GB", price: 57900, sale: 55584, note: "現折 2,316" },
       { name: "iMac 24″", spec: "M6・12CPU・12GPU・16GB・512GB", price: 64900, sale: 62304, note: "現折 2,596" },
       { name: "iMac 24″", spec: "M6・12CPU・12GPU・24GB・512GB", price: 71900, sale: 69024, note: "現折 2,876" },
-      { name: "Mac mini", spec: "M6・12CPU・12GPU・16GB・256GB", price: 29900, sale: 28106, note: "現折 1,794" },
-      { name: "Mac mini", spec: "M6・12CPU・12GPU・16GB・512GB", price: 36900, sale: 34686, note: "現折 2,214" },
-      { name: "Mac mini", spec: "M6・12CPU・12GPU・24GB・512GB", price: 43900, sale: 41266, note: "現折 2,634" },
-      { name: "Mac mini", spec: "M5 Pro・15CPU・16GPU・24GB・512GB", price: 59900, sale: 56306, note: "現折 3,594" },
+      { name: "Mac mini", spec: "M6・12CPU・12GPU・16GB・256GB", price: 29900, sale: 27807, note: "現折 2,093" },
+      { name: "Mac mini", spec: "M6・12CPU・12GPU・16GB・512GB", price: 36900, sale: 34317, note: "現折 2,583" },
+      { name: "Mac mini", spec: "M6・12CPU・12GPU・24GB・512GB", price: 43900, sale: 40827, note: "現折 3,073" },
+      { name: "Mac mini", spec: "M5 Pro・15CPU・16GPU・24GB・512GB", price: 59900, sale: 55707, note: "現折 4,193" },
       { name: "MacBook Pro 14″", spec: "M6・16GB・1TB", price: 64900, sale: 62874, note: "現折 2,026", gifts: ["加贈市價 1,090 元筆電包"] },
       { name: "MacBook Pro 14″", spec: "M6・24GB・1TB", price: 71900, sale: 69594, note: "現折 2,306", gifts: ["加贈市價 1,090 元筆電包"] },
       { name: "MacBook Pro 14″", spec: "M6・32GB・1TB", price: 78900, sale: 76314, note: "現折 2,586", gifts: ["加贈市價 1,090 元筆電包"] },
